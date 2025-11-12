@@ -1,48 +1,59 @@
 """
-Database Schemas
+Database Schemas for Perfume Lab
 
-Define your MongoDB collection schemas here using Pydantic models.
-These schemas are used for data validation in your application.
-
-Each Pydantic model represents a collection in your database.
-Model name is converted to lowercase for the collection name:
-- User -> "user" collection
-- Product -> "product" collection
-- BlogPost -> "blogs" collection
+Each Pydantic model represents a collection in MongoDB.
+Collection name is the lowercase of the class name (e.g., Ingredient -> "ingredient").
 """
 
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, List
 
-# Example schemas (replace with your own):
+# Core entities
 
-class User(BaseModel):
+class Ingredient(BaseModel):
     """
-    Users collection schema
-    Collection name: "user" (lowercase of class name)
+    Raw material used in formulas
+    Collection: ingredient
     """
-    name: str = Field(..., description="Full name")
-    email: str = Field(..., description="Email address")
-    address: str = Field(..., description="Address")
-    age: Optional[int] = Field(None, ge=0, le=120, description="Age in years")
-    is_active: bool = Field(True, description="Whether user is active")
+    name: str = Field(..., description="Ingredient name")
+    category: Optional[str] = Field(None, description="Category (aroma chemical, essential oil, absolute, etc.)")
+    supplier: Optional[str] = Field(None, description="Supplier or brand")
+    cas: Optional[str] = Field(None, description="CAS number")
+    ifra_limit_percent: Optional[float] = Field(None, ge=0, le=100, description="IFRA limit in percent where applicable")
+    stock_g: Optional[float] = Field(None, ge=0, description="Stock on hand in grams")
+    density_g_ml: Optional[float] = Field(None, gt=0, description="Density in g/mL if known")
+    cost_per_kg: Optional[float] = Field(None, ge=0, description="Cost per kilogram in your currency")
 
-class Product(BaseModel):
+class Solvent(BaseModel):
     """
-    Products collection schema
-    Collection name: "product" (lowercase of class name)
+    Solvent used for dilution or compounding
+    Collection: solvent
     """
-    title: str = Field(..., description="Product title")
-    description: Optional[str] = Field(None, description="Product description")
-    price: float = Field(..., ge=0, description="Price in dollars")
-    category: str = Field(..., description="Product category")
-    in_stock: bool = Field(True, description="Whether product is in stock")
+    name: str = Field(..., description="Solvent name (e.g., Ethanol 95%, DPG)")
+    type: Optional[str] = Field(None, description="Type or grade")
+    purity_percent: Optional[float] = Field(None, ge=0, le=100, description="Purity percentage")
+    stock_ml: Optional[float] = Field(None, ge=0, description="Stock on hand in milliliters")
 
-# Add your own schemas here:
-# --------------------------------------------------
+class FormulaComponent(BaseModel):
+    ingredient_id: str = Field(..., description="Referenced ingredient _id as string")
+    percent: float = Field(..., ge=0, le=100, description="Percentage of this component in concentrate")
 
-# Note: The Flames database viewer will automatically:
-# 1. Read these schemas from GET /schema endpoint
-# 2. Use them for document validation when creating/editing
-# 3. Handle all database operations (CRUD) directly
-# 4. You don't need to create any database endpoints!
+class Formula(BaseModel):
+    """
+    A perfume concentrate formula (before solvent)
+    Collection: formula
+    """
+    name: str = Field(..., description="Formula name")
+    description: Optional[str] = Field(None, description="Notes or description")
+    components: List[FormulaComponent] = Field(default_factory=list, description="List of ingredient components with percentages")
+
+class Batch(BaseModel):
+    """
+    A produced batch from a formula
+    Collection: batch
+    """
+    code: str = Field(..., description="Batch code or identifier")
+    formula_id: str = Field(..., description="Referenced formula _id as string")
+    size_ml: float = Field(..., gt=0, description="Batch size in milliliters")
+    solvent_id: Optional[str] = Field(None, description="Referenced solvent _id as string")
+    notes: Optional[str] = Field(None, description="Production notes")

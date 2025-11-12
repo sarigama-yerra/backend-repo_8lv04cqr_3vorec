@@ -1,0 +1,23 @@
+INFO:     Will watch for changes in these directories: ['/home/workspace']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [227] using StatReload
+INFO:     Started server process [229]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     172.20.0.1:46786 - "HEAD / HTTP/1.1" 405 Method Not Allowed
+INFO:     172.20.0.1:46808 - "GET /api/formula HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46802 - "GET /api/ingredient HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46810 - "GET /api/batch HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46788 - "GET /api/solvent HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46808 - "GET /api/formula HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46802 - "GET /api/batch HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46812 - "GET /api/solvent HTTP/1.1" 200 OK
+INFO:     172.20.0.1:46826 - "GET /api/ingredient HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50712 - "GET /api/ingredient HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50716 - "GET /api/solvent HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50722 - "GET /api/formula HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50726 - "GET /api/batch HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50712 - "GET /api/formula HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50716 - "GET /api/batch HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50736 - "GET /api/solvent HTTP/1.1" 200 OK
+INFO:     172.20.0.1:50744 - "GET /api/ingredient HTTP/1.1" 200 OK
